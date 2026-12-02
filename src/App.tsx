@@ -1,16 +1,15 @@
 import { useState } from 'react'
 import type { AreaKey } from './content'
-import { LangProvider, useLang } from './i18n'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
-import { Faq, How, Modules, Problem, Security } from './components/Sections'
-import { Tour } from './components/Tour'
+import { Order } from './components/Order'
+import { Faq, FormsBand, How, Practices, Security, Tour } from './components/Sections'
+import { Intake, Mobile } from './components/Showcase'
 import { DemoForm } from './components/DemoForm'
 import { Footer } from './components/Footer'
 
-function Page() {
-  const { lang } = useLang()
-  // One area choice drives both the hero preview and the modules section.
+export default function App() {
+  // One practice-area choice drives both the hero dashboard and the Practices tabs.
   const [area, setArea] = useState<AreaKey>('imm')
   return (
     <>
@@ -18,14 +17,17 @@ function Page() {
         href="#main"
         className="sr-only z-50 rounded-lg bg-ink px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
-        {lang === 'es' ? 'Ir al contenido' : 'Skip to content'}
+        Skip to content
       </a>
       <Header />
       <main id="main">
         <Hero area={area} onArea={setArea} />
-        <Problem />
+        <FormsBand />
+        <Order />
         <Tour />
-        <Modules area={area} onArea={setArea} />
+        <Practices area={area} onArea={setArea} />
+        <Intake />
+        <Mobile />
         <How />
         <Security />
         <Faq />
@@ -33,13 +35,5 @@ function Page() {
       </main>
       <Footer />
     </>
-  )
-}
-
-export default function App() {
-  return (
-    <LangProvider>
-      <Page />
-    </LangProvider>
   )
 }

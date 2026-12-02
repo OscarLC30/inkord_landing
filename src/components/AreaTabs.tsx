@@ -1,23 +1,21 @@
 import { useRef, type KeyboardEvent } from 'react'
 import { motion } from 'motion/react'
-import type { AreaKey } from '../content'
-import { useLang } from '../i18n'
+import { areaNames, type AreaKey } from '../content'
 
 type Props = {
   value: AreaKey
   onChange: (a: AreaKey) => void
   label: string
-  /** When set, renders ARIA tabs that control the given panel id. */
-  panelId?: string
+  panelId: string
   layoutId: string
+  size?: 'sm' | 'md'
 }
 
 const keys: AreaKey[] = ['imm', 'nonimm']
 
-export function AreaSwitch({ value, onChange, label, panelId, layoutId }: Props) {
-  const { t } = useLang()
+/** Accessible two-tab switch between practice areas (arrow keys move focus and selection). */
+export function AreaTabs({ value, onChange, label, panelId, layoutId, size = 'md' }: Props) {
   const refs = useRef<(HTMLButtonElement | null)[]>([])
-  const isTabs = Boolean(panelId)
 
   const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
@@ -29,9 +27,9 @@ export function AreaSwitch({ value, onChange, label, panelId, layoutId }: Props)
 
   return (
     <div
-      role={isTabs ? 'tablist' : 'group'}
+      role="tablist"
       aria-label={label}
-      className="relative inline-flex rounded-xl border border-line bg-white p-1"
+      className={`relative inline-flex rounded-xl border border-line bg-white ${size === 'sm' ? 'p-0.5' : 'p-1'}`}
     >
       {keys.map((k, i) => {
         const active = value === k
@@ -42,26 +40,25 @@ export function AreaSwitch({ value, onChange, label, panelId, layoutId }: Props)
               refs.current[i] = el
             }}
             type="button"
-            id={isTabs ? `${panelId}-tab-${k}` : undefined}
-            role={isTabs ? 'tab' : undefined}
-            aria-selected={isTabs ? active : undefined}
-            aria-controls={isTabs ? panelId : undefined}
-            aria-pressed={isTabs ? undefined : active}
-            tabIndex={isTabs && !active ? -1 : 0}
+            role="tab"
+            id={`${panelId}-tab-${k}`}
+            aria-selected={active}
+            aria-controls={panelId}
+            tabIndex={active ? 0 : -1}
             onClick={() => onChange(k)}
             onKeyDown={(e) => onKey(e, i)}
-            className={`relative min-h-10 rounded-lg px-4 text-[14px] font-semibold transition-colors ${
-              active ? 'text-white' : 'text-ink-soft hover:text-ink'
-            }`}
+            className={`relative rounded-lg font-display font-semibold whitespace-nowrap transition-colors duration-200 ${
+              size === 'sm' ? 'min-h-8 px-3 text-[12.5px]' : 'min-h-10 px-4 text-[14px]'
+            } ${active ? 'text-white' : 'text-ink-soft hover:text-ink'}`}
           >
             {active && (
               <motion.span
                 layoutId={layoutId}
                 className="absolute inset-0 rounded-lg bg-ink"
-                transition={{ type: 'spring', duration: 0.35, bounce: 0.12 }}
+                transition={{ type: 'spring', duration: 0.4, bounce: 0.15 }}
               />
             )}
-            <span className="relative">{t.hero.areas[k]}</span>
+            <span className="relative">{areaNames[k]}</span>
           </button>
         )
       })}
