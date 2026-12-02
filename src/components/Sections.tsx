@@ -3,6 +3,9 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import type { AreaKey } from '../content'
 import { useLang } from '../i18n'
 import { AreaSwitch } from './AreaSwitch'
+import { BarChart3, CalendarDays, LifeBuoy, MessagesSquare, Users, Wallet } from 'lucide-react'
+
+const sharedIcons = [Wallet, CalendarDays, MessagesSquare, Users, BarChart3, LifeBuoy]
 
 export function Problem() {
   const { t } = useLang()
@@ -10,7 +13,7 @@ export function Problem() {
   return (
     <section aria-labelledby="problema-title" className="border-y border-line bg-white py-20 sm:py-24">
       <div className="wrap">
-        <h2 id="problema-title" className="max-w-[22ch] text-[2rem] leading-tight font-semibold tracking-[-0.02em] sm:text-[2.5rem]">
+        <h2 id="problema-title" className="h-section max-w-[20ch]">
           {p.title}
         </h2>
         <div className="mt-10">
@@ -51,7 +54,7 @@ export function Modules({ area, onArea }: ModulesProps) {
       <div className="wrap">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <h2 id="modulos-title" className="max-w-[20ch] text-[2rem] leading-tight font-semibold tracking-[-0.02em] sm:text-[2.5rem]">
+            <h2 id="modulos-title" className="h-section max-w-[20ch]">
               {m.title}
             </h2>
             <p className="mt-4 max-w-[56ch] text-[17px] text-ink-soft">{m.lead}</p>
@@ -63,7 +66,7 @@ export function Modules({ area, onArea }: ModulesProps) {
           id="modulos-panel"
           role="tabpanel"
           aria-labelledby={`modulos-panel-tab-${area}`}
-          className="mt-10 rounded-2xl border border-line bg-white"
+          className="mt-10 overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_50px_-36px_rgba(15,32,51,0.35)]"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.ul
@@ -77,11 +80,11 @@ export function Modules({ area, onArea }: ModulesProps) {
               {items.map((it, i) => (
                 <li
                   key={it.title}
-                  className={`p-6 sm:p-8 ${i > 0 ? 'border-t border-line' : ''} ${
+                  className={`p-6 transition-colors duration-300 hover:bg-accent-tint/50 sm:p-8 ${i > 0 ? 'border-t border-line' : ''} ${
                     i === 1 ? 'sm:border-t-0 sm:border-l' : ''
                   } ${i === 3 ? 'sm:border-l' : ''}`}
                 >
-                  <h3 className="text-[19px] font-semibold tracking-tight text-ink">{it.title}</h3>
+                  <h3 className="text-[19px] font-bold tracking-tight text-ink">{it.title}</h3>
                   <p className="mt-2 max-w-[46ch] text-[15px] leading-relaxed text-ink-soft">{it.body}</p>
                 </li>
               ))}
@@ -89,14 +92,22 @@ export function Modules({ area, onArea }: ModulesProps) {
           </AnimatePresence>
         </div>
 
-        <h3 className="mt-16 text-[20px] font-semibold tracking-tight">{m.sharedTitle}</h3>
+        <h3 className="mt-16 text-[22px] font-bold tracking-tight">{m.sharedTitle}</h3>
         <ul className="mt-6 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
-          {m.shared.map((s) => (
-            <li key={s.title} className="border-l-2 border-accent/30 pl-4">
-              <p className="text-[16px] font-semibold text-ink">{s.title}</p>
-              <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{s.body}</p>
-            </li>
-          ))}
+          {m.shared.map((s, i) => {
+            const Icon = sharedIcons[i]
+            return (
+              <li key={s.title} className="flex gap-4">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-accent-deep ring-1 ring-line">
+                  <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-display text-[16px] font-semibold text-ink">{s.title}</p>
+                  <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{s.body}</p>
+                </div>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </section>
@@ -108,17 +119,27 @@ export function How() {
   return (
     <section id="como-funciona" aria-labelledby="como-title" className="border-y border-line bg-white py-20 sm:py-24">
       <div className="wrap">
-        <h2 id="como-title" className="text-[2rem] leading-tight font-semibold tracking-[-0.02em] sm:text-[2.5rem]">
+        <h2 id="como-title" className="h-section">
           {t.how.title}
         </h2>
         <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
           {t.how.steps.map((s, i) => (
             <li key={s.title} className="relative">
               <div className="flex items-center gap-4">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-tint font-display text-[17px] font-semibold text-accent-deep">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-deep font-display text-[17px] font-bold text-white shadow-[0_8px_20px_-8px_rgba(41,80,204,0.7)]">
                   {i + 1}
                 </span>
-                {i < t.how.steps.length - 1 && <span className="hidden h-px flex-1 bg-line md:block" aria-hidden="true" />}
+                {i < t.how.steps.length - 1 && (
+                  <span className="relative hidden h-px flex-1 bg-line md:block" aria-hidden="true">
+                    <motion.span
+                      className="absolute inset-0 origin-left bg-accent"
+                      initial={{ scaleX: 0 }}
+                      whileInView={{ scaleX: 1 }}
+                      viewport={{ once: true, amount: 1 }}
+                      transition={{ duration: 0.8, delay: 0.2 + i * 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    />
+                  </span>
+                )}
               </div>
               <h3 className="mt-5 text-[19px] font-semibold tracking-tight">{s.title}</h3>
               <p className="mt-2 max-w-[38ch] text-[15px] leading-relaxed text-ink-soft">{s.body}</p>
@@ -134,19 +155,20 @@ export function Security() {
   const { t } = useLang()
   const s = t.security
   return (
-    <section id="seguridad" aria-labelledby="seguridad-title" className="bg-ink py-20 text-white sm:py-24">
-      <div className="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+    <section id="seguridad" aria-labelledby="seguridad-title" className="relative overflow-hidden bg-ink py-24 text-white sm:py-32">
+      <div aria-hidden="true" className="pointer-events-none absolute -top-40 -right-40 size-[520px] rounded-full bg-accent/25 blur-[110px]" />
+      <div className="wrap relative grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
-          <h2 id="seguridad-title" className="max-w-[18ch] text-[2rem] leading-tight font-semibold tracking-[-0.02em] sm:text-[2.5rem]">
+          <h2 id="seguridad-title" className="h-section max-w-[18ch] !text-white">
             {s.title}
           </h2>
-          <p className="mt-4 max-w-[40ch] text-[17px] text-[#c3cbe0]">{s.lead}</p>
+          <p className="mt-4 max-w-[40ch] text-[17px] text-[#C5D3EE]">{s.lead}</p>
         </div>
         <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {s.items.map((it) => (
-            <li key={it.title} className="border-t border-white/15 pt-5">
-              <h3 className="text-[17px] font-semibold">{it.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-[#c3cbe0]">{it.body}</p>
+            <li key={it.title} className="border-t border-sky/30 pt-5">
+              <h3 className="text-[18px] font-bold">{it.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-[#C5D3EE]">{it.body}</p>
             </li>
           ))}
         </ul>
@@ -164,7 +186,7 @@ export function Faq() {
   return (
     <section id="preguntas" aria-labelledby="faq-title" className="py-20 sm:py-28">
       <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-        <h2 id="faq-title" className="text-[2rem] leading-tight font-semibold tracking-[-0.02em] sm:text-[2.5rem]">
+        <h2 id="faq-title" className="h-section">
           {t.faq.title}
         </h2>
         <ul className="border-t border-line">

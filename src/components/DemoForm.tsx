@@ -89,16 +89,17 @@ export function DemoForm() {
   const remaining = MESSAGE_MAX - data.message.length
 
   return (
-    <section id="demo" aria-labelledby="demo-title" className="border-t border-line bg-white py-20 sm:py-28">
-      <div className="wrap grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+    <section id="demo" aria-labelledby="demo-title" className="relative overflow-hidden bg-[linear-gradient(135deg,#2950CC_0%,#4476FC_55%,#7FA9FD_100%)] py-24 sm:py-32">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_0%_0%,rgba(255,255,255,0.18),transparent_60%)]" />
+      <div className="wrap relative grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
-          <h2 id="demo-title" className="text-[2.2rem] leading-tight font-semibold tracking-[-0.02em] sm:text-[2.8rem]">
+          <h2 id="demo-title" className="text-[2.4rem] leading-[1.05] font-extrabold tracking-[-0.035em] text-white sm:text-[3.5rem]">
             {f.title}
           </h2>
-          <p className="mt-4 max-w-[40ch] text-[17px] text-ink-soft">{f.lead}</p>
+          <p className="mt-5 max-w-[40ch] text-[17px] text-white/90">{f.lead}</p>
         </div>
 
-        <div className="rounded-2xl border border-line bg-canvas p-5 sm:p-8">
+        <div className="relative rounded-3xl bg-white p-5 shadow-[0_40px_80px_-40px_rgba(15,32,51,0.6)] sm:p-8">
           <AnimatePresence mode="wait" initial={false}>
             {status === 'done' ? (
               <motion.div

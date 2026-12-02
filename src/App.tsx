@@ -4,6 +4,7 @@ import { LangProvider, useLang } from './i18n'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Faq, How, Modules, Problem, Security } from './components/Sections'
+import { Tour } from './components/Tour'
 import { DemoForm } from './components/DemoForm'
 import { Footer } from './components/Footer'
 
@@ -23,6 +24,7 @@ function Page() {
       <main id="main">
         <Hero area={area} onArea={setArea} />
         <Problem />
+        <Tour />
         <Modules area={area} onArea={setArea} />
         <How />
         <Security />

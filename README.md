@@ -11,3 +11,9 @@ npm run lint
 
 - Textos ES/EN: `src/content.ts` (idioma guardado en `localStorage`).
 - Formulario de demo: validación en `src/lib/demoRequest.ts`. `submitDemoRequest` aún no envía datos a ningún servicio.
+
+## Marca y recursos
+
+- Brandboard: Montserrat (títulos), Poppins (texto); colores #0F2033, #2950CC, #4476FC, #7FA9FD, #A1A8B2, #EBF3FF (`src/index.css`).
+- Capturas del producto en `src/assets/shots/*.webp` (datos de ejemplo). Recorrido del producto en `src/tour.ts`.
+- Skills de diseño vendorizados (solo texto, sin hooks ni scripts) en `.claude/skills`: impeccable, taste-skill y los de Emil Kowalski.

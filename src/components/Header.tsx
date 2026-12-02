@@ -4,11 +4,11 @@ import mark from '../assets/inkord-mark.png'
 import { useLang } from '../i18n'
 import { LangSwitch } from './LangSwitch'
 
-export function Logo() {
+export function Logo({ light = false }: { light?: boolean }) {
   return (
     <a href="#top" className="flex items-center gap-2.5 rounded-md" aria-label="Inkord">
       <img src={mark} alt="" width={30} height={30} className="size-[30px]" />
-      <span className="font-display text-[19px] font-semibold tracking-tight text-ink">Inkord</span>
+      <span className={`font-display text-[20px] font-bold tracking-[-0.02em] ${light ? 'text-white' : 'text-ink'}`}>Inkord</span>
     </a>
   )
 }
@@ -33,8 +33,8 @@ export function Header() {
   }, [open])
 
   const links = [
+    { href: '#producto', label: t.nav.product },
     { href: '#modulos', label: t.nav.modules },
-    { href: '#como-funciona', label: t.nav.how },
     { href: '#seguridad', label: t.nav.security },
     { href: '#preguntas', label: t.nav.faq },
   ]

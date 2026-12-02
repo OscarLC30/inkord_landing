@@ -4,7 +4,7 @@ export type AreaKey = 'imm' | 'nonimm'
 type Item = { title: string; body: string }
 
 export type Copy = {
-  nav: { modules: string; how: string; security: string; faq: string; demo: string; menu: string; close: string }
+  nav: { product: string; modules: string; how: string; security: string; faq: string; demo: string; menu: string; close: string }
   hero: {
     title: string
     lead: string
@@ -12,12 +12,8 @@ export type Copy = {
     secondary: string
     toggleLabel: string
     areas: Record<AreaKey, string>
-    mock: {
-      caption: string
-      imm: { process: string; steps: string[]; alert: string; alertMeta: string; forms: string; formsMeta: string }
-      nonimm: { process: string; stages: string[]; current: string; reminder: string; reminderMeta: string; billing: string; billingMeta: string }
-      step: string
-    }
+    chips: Record<AreaKey, { title: string; meta: string }[]>
+    frameLabel: string
   }
   problem: { title: string; before: string; after: string; rows: { before: string; after: string }[] }
   modules: {
@@ -74,6 +70,7 @@ export type Copy = {
 export const copy: Record<Lang, Copy> = {
   es: {
     nav: {
+      product: 'Producto',
       modules: 'Módulos',
       how: 'Cómo funciona',
       security: 'Seguridad',
@@ -83,33 +80,23 @@ export const copy: Record<Lang, Copy> = {
       close: 'Cerrar menú',
     },
     hero: {
-      title: 'Cada expediente en orden, sin mezclar inmigración con lo demás.',
+      title: 'Cada expediente, en orden.',
       lead:
-        'Inkord es el sistema de gestión de casos para despachos que llevan Immigration y Non-Immigration. Cada área tiene sus procesos, plantillas, cobranza y reportes; el equipo trabaja en un solo lugar.',
+        'El sistema de gestión de casos para despachos que llevan Immigration y Non\u2011Immigration. Formularios, documentos, cobranza y clientes en un solo lugar, con cada área separada.',
       cta: 'Solicitar demo',
-      secondary: 'Ver módulos',
-      toggleLabel: 'Ver el expediente como',
+      secondary: 'Ver el producto',
+      toggleLabel: 'Ver el panel de',
       areas: { imm: 'Immigration', nonimm: 'Non-Immigration' },
-      mock: {
-        caption: 'Vista de ejemplo',
-        step: 'Paso',
-        imm: {
-          process: 'Ajuste de estatus',
-          steps: ['Cuestionario del cliente', 'Formularios I-485 / I-765', 'Envío del paquete', 'Aviso I-797C'],
-          alert: 'RFE recibido',
-          alertMeta: 'Alerta enviada al responsable y al cliente',
-          forms: 'Formularios inteligentes',
-          formsMeta: 'Respuestas compartidas entre formularios del paquete',
-        },
-        nonimm: {
-          process: 'Divorcio de mutuo acuerdo',
-          stages: ['Apertura', 'Documentación', 'Presentación', 'Audiencia', 'Cierre'],
-          current: 'Etapa actual',
-          reminder: 'Recordatorio de audiencia',
-          reminderMeta: 'Plantilla del área civil',
-          billing: 'Plan de pagos al día',
-          billingMeta: 'Cargos sugeridos por proceso',
-        },
+      frameLabel: 'Panel de Inkord',
+      chips: {
+        imm: [
+          { title: 'RFE recibido', meta: 'Alerta enviada al responsable y al cliente' },
+          { title: 'I-485 listo para revisión', meta: 'Datos tomados del cuestionario' },
+        ],
+        nonimm: [
+          { title: 'Audiencia programada', meta: 'Recordatorio creado con la plantilla del área' },
+          { title: 'Etapa: Presentación', meta: 'Tablero del proceso actualizado' },
+        ],
       },
     },
     problem: {
@@ -293,6 +280,7 @@ export const copy: Record<Lang, Copy> = {
   },
   en: {
     nav: {
+      product: 'Product',
       modules: 'Modules',
       how: 'How it works',
       security: 'Security',
@@ -302,33 +290,23 @@ export const copy: Record<Lang, Copy> = {
       close: 'Close menu',
     },
     hero: {
-      title: 'Every case file in order, with immigration kept apart from the rest.',
+      title: 'Every case file, in order.',
       lead:
-        'Inkord is case management for firms that handle both Immigration and Non-Immigration work. Each area has its own processes, templates, billing and reports, and the team works in one place.',
+        'Case management for firms that handle Immigration and Non\u2011Immigration work. Forms, documents, billing and clients in one place, with each area kept apart.',
       cta: 'Request a demo',
-      secondary: 'See modules',
-      toggleLabel: 'View the case file as',
+      secondary: 'See the product',
+      toggleLabel: 'View the dashboard for',
       areas: { imm: 'Immigration', nonimm: 'Non-Immigration' },
-      mock: {
-        caption: 'Sample view',
-        step: 'Step',
-        imm: {
-          process: 'Adjustment of status',
-          steps: ['Client questionnaire', 'Forms I-485 / I-765', 'Package shipped', 'I-797C notice'],
-          alert: 'RFE received',
-          alertMeta: 'Alert sent to the owner and the client',
-          forms: 'Smart forms',
-          formsMeta: 'Answers shared across the package forms',
-        },
-        nonimm: {
-          process: 'Uncontested divorce',
-          stages: ['Intake', 'Documents', 'Filing', 'Hearing', 'Closing'],
-          current: 'Current stage',
-          reminder: 'Hearing reminder',
-          reminderMeta: 'Civil area template',
-          billing: 'Payment plan up to date',
-          billingMeta: 'Suggested charges by process',
-        },
+      frameLabel: 'Inkord dashboard',
+      chips: {
+        imm: [
+          { title: 'RFE received', meta: 'Alert sent to the owner and the client' },
+          { title: 'I-485 ready for review', meta: 'Data taken from the questionnaire' },
+        ],
+        nonimm: [
+          { title: 'Hearing scheduled', meta: 'Reminder created from the area template' },
+          { title: 'Stage: Filing', meta: 'Process board updated' },
+        ],
       },
     },
     problem: {
