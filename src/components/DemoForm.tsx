@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { useLang } from '../i18n'
+import { t } from '../content'
 import {
   emptyRequest,
   MESSAGE_MAX,
@@ -22,7 +22,6 @@ const inputCls = (invalid: boolean) =>
   }`
 
 export function DemoForm() {
-  const { t } = useLang()
   const f = t.form
   const reduce = useReducedMotion()
   const [data, setData] = useState<DemoRequest>(emptyRequest)
